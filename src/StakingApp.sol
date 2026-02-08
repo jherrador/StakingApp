@@ -6,18 +6,19 @@ import "../lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol";
 
 // Staking fixed amount => 10 tokens
 // Staking reward period => 1 dia
-contract StakingToken is Ownable {
+contract StakingApp is Ownable {
     address public stakingToken;
     uint256 public fixStakingAmount;
     uint256 public stakingPeriod;
     uint256 public rewardsPeriod;
 
-    mapping(address => uint256) userBalance;
-    mapping(address => uint256) elapsePeriod;
+    mapping(address => uint256) public userBalance;
+    mapping(address => uint256) public elapsePeriod;
 
     event ChangeStakingPeriod(uint256 newStakingPeriod_);
     event Stake(address userAddress_, uint256 depositAmount_);
     event Unstake(address userAddress_, uint256 unstakedAmount_);
+    event EtherSent(uint256 amount_);
 
     constructor(
         address stakingToken_,
@@ -81,5 +82,7 @@ contract StakingToken is Ownable {
         fixStakingAmount = newfixStakingAmount_;
     }
 
-    function feedContract() external payable onlyOwner {}
+    receive() external payable onlyOwner {
+        emit EtherSent(msg.value);
+    }
 }
