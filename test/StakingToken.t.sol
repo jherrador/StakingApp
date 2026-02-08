@@ -15,11 +15,10 @@ contract StakingTokenTest is Test {
         stakingToken = new StakingToken(name, symbol);
     }
 
-    function testStakingTokenMintsCorrectly(uint256 amount) public{
-
+    function testStakingTokenMintsCorrectly(uint256 amount) public {
         vm.startPrank(randomUser);
         uint256 initialTokenBalance_ = IERC20(address(stakingToken)).balanceOf(randomUser);
-        
+
         stakingToken.mint(amount);
         uint256 finalTokenBalance_ = IERC20(address(stakingToken)).balanceOf(randomUser);
         assertEq(finalTokenBalance_, initialTokenBalance_ + amount);
